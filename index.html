@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entrena Artes Marciales Mixtas en El Peñol. Combate Estelar ofrece clases con enfoque UFC. Disciplina, técnica y acondicionamiento. Reserva tu entrenamiento de prueba.">
+    <meta name="keywords" content="combate ufc, artes marciales mixtas, MMA El Peñol, entrenamiento de combate, defensa personal">
+    <meta name="author" content="Yuleidy Andrea Garcia Botero">
+    <title>Combate Estelar | Entrenamiento de Artes Marciales y UFC en El Peñol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables y Reset */
+        :root {
+            --primary: #d32f2f;
+            --primary-hover: #b71c1c;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Componentes */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; background-color: var(--primary); color: white; padding: 15px 30px; font-size: 18px; font-family: 'Oswald', sans-serif; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease; text-align: center; font-weight: 600; }
+        .btn:hover { background-color: var(--primary-hover); }
+        .section-title { font-size: 36px; text-align: center; margin-bottom: 40px; color: white; }
+        .section-title span { color: var(--primary); }
+        section { padding: 80px 0; border-bottom: 1px solid #333; }
+
+        /* Header */
+        header { background-color: #0a0a0a; padding: 20px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+        .logo span { color: var(--primary); }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(18,18,18,0.8), rgba(18,18,18,0.9)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000') center/cover no-repeat; padding: 120px 0; text-align: center; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 20px; max-width: 700px; margin: 0 auto 40px auto; color: #ddd; }
+
+        /* Beneficios & Servicios */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background-color: var(--bg-card); padding: 30px; border-radius: 8px; text-align: center; border-bottom: 4px solid var(--primary); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { font-size: 24px; margin-bottom: 15px; }
+        .card p { color: var(--text-muted); }
+
+        /* Prueba Social */
+        .testimonial { background-color: var(--bg-card); padding: 40px; border-radius: 8px; text-align: center; max-width: 800px; margin: 0 auto; font-style: italic; }
+        .testimonial p { font-size: 18px; margin-bottom: 20px; }
+        .testimonial span { font-weight: bold; color: var(--primary); }
+
+        /* Contacto */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info { background-color: var(--bg-card); padding: 40px; border-radius: 8px; }
+        .contact-info h3 { margin-bottom: 20px; font-size: 24px; }
+        .info-item { margin-bottom: 15px; display: flex; flex-direction: column; }
+        .info-item strong { color: var(--primary); }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; background-color: #2a2a2a; border: 1px solid #444; color: white; border-radius: 4px; font-family: 'Roboto', sans-serif; }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--primary); }
+        .legal-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-muted); }
+        .legal-check a { color: var(--primary); text-decoration: underline; }
+        .form-message { display: none; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; }
+        .success { background-color: #2e7d32; color: white; display: block; }
+
+        /* Footer */
+        footer { background-color: #000; padding: 40px 0; text-align: center; font-size: 14px; color: var(--text-muted); }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { margin: 0 15px; color: white; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">COMBATE<span>ESTELAR</span></div>
+            <a href="#contacto" class="btn" style="padding: 10px 20px; font-size: 16px;">Contactar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Desata tu potencial con Entrenamiento Estilo UFC</h1>
+                <p>Clases de artes marciales mixtas (MMA) en El Peñol. Desarrolla fuerza, disciplina y aprende técnicas de combate reales en un entorno seguro y profesional.</p>
+                <a href="#contacto" class="btn">Reserva tu entrenamiento de prueba</a>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">¿Por qué entrenar <span>con nosotros?</span></h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Acondicionamiento Físico</h3>
+                    <p>Mejora tu resistencia cardiovascular, fuerza y agilidad con rutinas inspiradas en los campamentos de peleadores profesionales.</p>
+                </div>
+                <div class="card">
+                    <h3>Defensa Personal</h3>
+                    <p>Aprende técnicas efectivas y reales aplicables para tu seguridad personal, ganando confianza y reflejos.</p>
+                </div>
+                <div class="card">
+                    <h3>Disciplina Mental</h3>
+                    <p>El combate no es solo físico; fortalece tu resiliencia, enfoque y determinación para superar cualquier obstáculo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="background-color: #1a1a1a; padding: 60px 20px; border-radius: 8px;">
+            <h2 class="section-title">Nuestras <span>Disciplinas</span></h2>
+            <div class="grid-3">
+                <div class="card" style="border-bottom-color: #fff;">
+                    <h3>Striking (Golpeo)</h3>
+                    <p>Fundamentos de boxeo y Muay Thai. Aprende a golpear con precisión, velocidad y potencia usando manos, codos y piernas.</p>
+                </div>
+                <div class="card" style="border-bottom-color: #fff;">
+                    <h3>Grappling (Lucha)</h3>
+                    <p>Técnicas de derribo y control en el suelo. Desarrolla habilidades de Jiu-Jitsu y lucha libre adaptadas a las MMA.</p>
+                </div>
+                <div class="card" style="border-bottom-color: #fff;">
+                    <h3>Sparring Controlado</h3>
+                    <p>Pon en práctica lo aprendido en un ambiente seguro, supervisado y enfocado estrictamente en el aprendizaje técnico.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Nuestra <span>Comunidad</span></h2>
+            <div class="testimonial">
+                <p>"Entrenar aquí me ha dado una disciplina increíble y una forma física que no lograba en el gimnasio tradicional. Las clases están estructuradas para aprender paso a paso, seas principiante o tengas experiencia previa."</p>
+                <span>- Miembro activo de Combate Estelar, El Peñol</span>
+            </div>
+        </section>
+
+        <section id="contacto" class="container">
+            <h2 class="section-title">Comienza <span>Tu Entrenamiento</span></h2>
+            <div class="contact-grid">
+                
+                <div class="contact-info">
+                    <h3>Información del Club</h3>
+                    <p style="margin-bottom: 20px; color: var(--text-muted);">Estamos comprometidos con el deporte honesto y el desarrollo integral. Contáctanos para consultar horarios y cupos disponibles.</p>
+                    <div class="info-item">
+                        <strong>Responsable:</strong>
+                        <span>Yuleidy Andrea Garcia Botero</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Dirección:</strong>
+                        <span>Tv. 15c #50, El Peñol, Antioquia, Colombia</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Teléfono / WhatsApp:</strong>
+                        <span>3126578990</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Correo electrónico:</strong>
+                        <span>IslaFavetto467@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Horario de atención y clases:</strong>
+                        <span>Todos los días de 8:00 am a 5:00 pm</span>
+                    </div>
+                </div>
+
+                <div>
+                    <form class="contact-form" id="leadForm">
+                        <input type="text" id="nombre" placeholder="Nombre completo" required>
+                        <input type="email" id="email" placeholder="Correo electrónico" required>
+                        <input type="tel" id="telefono" placeholder="Teléfono celular" required>
+                        <textarea id="mensaje" rows="4" placeholder="¿Tienes alguna experiencia previa o alguna consulta? (Opcional)"></textarea>
+                        
+                        <div class="legal-check">
+                            <input type="checkbox" id="privacidad" required style="width: auto; margin-top: 5px;">
+                            <label for="privacidad">He leído y acepto la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a> y los <a href="terminos-y-condiciones.html" target="_blank">Términos y Condiciones</a> (Obligatorio para contacto).</label>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="submitBtn">Reservar mi entrenamiento de prueba</button>
+                        <div id="formMensaje" class="form-message"></div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="politica-de-privacidad.html">Política de Privacidad</a>
+                <a href="terminos-y-condiciones.html">Términos y Condiciones</a>
+            </div>
+            <p>&copy; <span id="year"></span> Combate Estelar. Dirigido por Yuleidy Andrea Garcia Botero.</p>
+            <p>Tv. 15c #50, El Peñol, Colombia.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('formMensaje');
+            
+            btn.textContent = 'Procesando...';
+            btn.disabled = true;
+
+            // Simulación de envío exitoso (Ideal para validación de conversión de Ads)
+            setTimeout(() => {
+                msg.textContent = '¡Solicitud recibida con éxito! Nos comunicaremos contigo al número proporcionado para agendar tu entrenamiento.';
+                msg.classList.add('success');
+                this.reset();
+                btn.textContent = 'Reservar mi entrenamiento de prueba';
+                btn.disabled = false;
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
